@@ -1,0 +1,278 @@
+%-----------------------------------------------------------------------------------------------------------------------------------------------%
+%	The MIT License (MIT)
+%
+%	Copyright (c) 2021 Jitin Nair
+%
+%	Permission is hereby granted, free of charge, to any person obtaining a copy
+%	of this software and associated documentation files (the "Software"), to deal
+%	in the Software without restriction, including without limitation the rights
+%	to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+%	copies of the Software, and to permit persons to whom the Software is
+%	furnished to do so, subject to the following conditions:
+%	
+%	THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+%	IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+%	FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+%	AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+%	LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+%	OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+%	THE SOFTWARE.
+%	
+%
+%-----------------------------------------------------------------------------------------------------------------------------------------------%
+
+%----------------------------------------------------------------------------------------
+%	DOCUMENT DEFINITION
+%----------------------------------------------------------------------------------------
+
+% article class because we want to fully customize the page and not use a cv template
+\documentclass[a4paper,12pt]{article}
+
+%----------------------------------------------------------------------------------------
+%	FONT
+%----------------------------------------------------------------------------------------
+
+% % fontspec allows you to use TTF/OTF fonts directly
+% \usepackage{fontspec}
+% \defaultfontfeatures{Ligatures=TeX}
+
+% % modified for ShareLaTeX use
+% \setmainfont[
+% SmallCapsFont = Fontin-SmallCaps.otf,
+% BoldFont = Fontin-Bold.otf,
+% ItalicFont = Fontin-Italic.otf
+% ]
+% {Fontin.otf}
+
+%----------------------------------------------------------------------------------------
+%	PACKAGES
+%----------------------------------------------------------------------------------------
+\usepackage{url}
+\usepackage{parskip} 	
+
+%other packages for formatting
+\RequirePackage{color}
+\RequirePackage{graphicx}
+\usepackage[usenames,dvipsnames]{xcolor}
+\usepackage[scale=0.9]{geometry}
+
+%tabularx environment
+\usepackage{tabularx}
+
+%for lists within experience section
+\usepackage{enumitem}
+
+% centered version of 'X' col. type
+\newcolumntype{C}{>{\centering\arraybackslash}X} 
+
+%to prevent spillover of tabular into next pages
+\usepackage{supertabular}
+\usepackage{tabularx}
+\newlength{\fullcollw}
+\setlength{\fullcollw}{0.47\textwidth}
+
+%custom \section
+\usepackage{titlesec}				
+\usepackage{multicol}
+\usepackage{multirow}
+
+%CV Sections inspired by: 
+%http://stefano.italians.nl/archives/26
+\titleformat{\section}{\Large\scshape\raggedright}{}{0em}{}[\titlerule]
+\titlespacing{\section}{0pt}{10pt}{10pt}
+
+%for publications
+\usepackage[style=authoryear,sorting=ynt, maxbibnames=2]{biblatex}
+
+%Setup hyperref package, and colours for links
+\usepackage[unicode, draft=false]{hyperref}
+\definecolor{linkcolour}{rgb}{0,0.2,0.6}
+\hypersetup{colorlinks,breaklinks,urlcolor=linkcolour,linkcolor=linkcolour}
+\addbibresource{citations.bib}
+\setlength\bibitemsep{1em}
+
+%for social icons
+\usepackage{fontawesome5}
+
+%debug page outer frames
+%\usepackage{showframe}
+
+
+% job listing environments
+\newenvironment{jobshort}[2]
+    {
+    \begin{tabularx}{\linewidth}{@{}l X r@{}}
+    \textbf{#1} & \hfill &  #2 \\[3.75pt]
+    \end{tabularx}
+    }
+    {
+    }
+
+\newenvironment{joblong}[2]
+    {
+    \begin{tabularx}{\linewidth}{@{}l X r@{}}
+    \textbf{#1} & \hfill &  #2 \\[3.75pt]
+    \end{tabularx}
+    \begin{minipage}[t]{\linewidth}
+    \begin{itemize}[nosep,after=\strut, leftmargin=1em, itemsep=3pt,label=--]
+    }
+    {
+    \end{itemize}
+    \end{minipage}    
+    }
+
+
+
+%----------------------------------------------------------------------------------------
+%	BEGIN DOCUMENT
+%----------------------------------------------------------------------------------------
+\begin{document}
+
+% non-numbered pages
+\pagestyle{empty} 
+
+%----------------------------------------------------------------------------------------
+%	TITLE
+%----------------------------------------------------------------------------------------
+
+% \begin{tabularx}{\linewidth}{ @{}X X@{} }
+% \huge{Your Name}\vspace{2pt} & \hfill \emoji{incoming-envelope} email@email.com \\
+% \raisebox{-0.05\height}\faGithub\ username \ | \
+% \raisebox{-0.00\height}\faLinkedin\ username \ | \ \raisebox{-0.05\height}\faGlobe \ mysite.com  & \hfill \emoji{calling} number
+% \end{tabularx}
+
+\begin{tabularx}{\linewidth}{@{} C @{}}
+\Huge{Vasanth Nayak} \\[7.5pt]
+\href{https://github.com/vasanth2896}{\raisebox{-0.05\height}\faGithub\ vasanth2896} \ $|$ \ 
+\href{https://www.linkedin.com/in/vnayak2896/}{\raisebox{-0.05\height}\faLinkedin\ vnayak2896} \ $|$ \ 
+ \href{mailto:vnayak2896@gmail.com}{\raisebox{-0.05\height}\faEnvelope \ vnayak2896@gmail.com} \ $|$ \ 
+\href{tel:+919677361029}{\raisebox{-0.05\height}\faMobile \ +91 9677361029} \\
+\end{tabularx}
+
+%----------------------------------------------------------------------------------------
+% EXPERIENCE SECTIONS
+%----------------------------------------------------------------------------------------
+
+%Interests/ Keywords/ Summary
+\section{Summary}
+With 4 – 5 years of experience in both Frontend Development and IT
+Automation. I have had projects in each field. Skilled in creating user-friendly
+interfaces and streamlining processes, I am eager to explore new opportunities
+in development that match my passion for innovation and continuous
+learning.Loves to try Embedded systems
+
+%Experience
+\section{Work Experience}
+
+\begin{jobshort}{Freelance frontend developer}{Jan 2025 - present}
+As a freelance frontend developer, built and maintained dynamic, responsive, and accessible web interfaces for a range of clients. Specialized in translating design concepts into production-ready interfaces using React, Next.js,Vue.js,Typescript. Ensured performance optimization, cross-browser compatibility, and adherence to UI/UX best practices.
+\end{jobshort}
+
+
+\begin{jobshort}{IT Automation and DevOps Engineer}{July 2022 -  September 2024}
+Spearheaded the design and implementation of IT automation workflows leveraging Ansible, Terraform, and StackStorm to optimize infrastructure deployment and service operations. Automated frequent support tasks, integrated workflows with ITSM systems, and improved operational reliability through proactive, event-driven automation.
+\end{jobshort}
+
+
+\begin{jobshort}{Frontend Developer}{Februrary 2019 - December 2021}
+As a Frontend Developer, contributed to multiple client-facing and in-house web applications. Specialized in creating responsive, component-driven UIs using modern JavaScript frameworks (React/Next.js) and CSS libraries (Material UI,SCSS,Bootstrap). Involved in the complete lifecycle — from requirement analysis and design implementation to testing and deployment — ensuring quality, usability, and performance across projects.
+\end{jobshort}
+
+
+%Projects
+\section{Projects}
+
+\begin{jobshort}{Hippo stores – E-Commerce application.}{Client - Dalmia}
+Proficient in Next.js with SSR and React.js, I spearheaded the development of Hippo Stores'
+UI from the ground up. Specializing in crafting robust user interfaces, I tailored solutions
+to enhance the digital storefront experience. Hippo Stores, catering to the Construction
+and Building Materials sector, benefitted from my expertise in delivering intuitive
+interfaces tailored to industry needs.
+\end{jobshort}
+
+\begin{jobshort}{Company Website and CASA application}{Client - CASA/ADEPTLABZ}
+Contributed to both the Company website and its core application, where I
+played a pivotal role in building and enhancing functionalities. Leveraging
+React, I developed new components and refined the user interface, ensuring
+seamless navigation and engaging user experiences.
+\end{jobshort}
+
+\begin{jobshort}{Self Service Automation Catalogs}{Client - DigitalXC}
+Assumed responsibility for testing and troubleshooting existing automation
+catalogs, ensuring their functionality and reliability. Through meticulous
+testing and targeted fixes, I upheld the integrity of the automation processes,
+optimizing efficiency and performance.
+\end{jobshort}
+
+\begin{jobshort}{Development of automation usecases}{}
+CLIENT – Bank Muscat,Pret A Manger,Emirates Nuclear Energy Co-operation
+
+Led the analysis of potential automation use cases extracted from ticket
+dumps, identifying opportunities to streamline processes. Implemented self-
+service automation solutions using Ansible and Terraform, alongside self-
+healing automation using StackStorm, leveraging YAML and Python. Each use
+case presented unique challenges, fostering continuous learning and
+innovation as we tackled diverse scenarios to enhance operational efficiency
+\end{jobshort}
+
+\begin{jobshort}{Password Based authentication using superloop and HAL}{}
+Developed a password authentication system on STM32 using HAL libraries,
+with password storage in internal flash memory and an update feature for
+password change. Integrated a keypad for input, LCD for user feedback, and a
+servo motor to simulate the locking mechanism. Implemented debouncing
+and efficient password verification logic.
+
+This Project was made as part of NIELIT course.
+\end{jobshort}
+
+\begin{jobshort}{Password Based authentication with FreeRTOS}{Personal Project}
+Developed a real-time password authentication system on STM32 using
+FreeRTOS, HAL drivers, and C. Implemented tasks for keypad scanning, LCD
+updates, and servo motor control, ensuring deterministic performance with
+task scheduling and inter-task communication (queues). Password was
+securely stored in internal flash with an update feature, and debouncing was
+managed via software timers.
+\end{jobshort}
+
+\begin{jobshort}{Bluedraft Engineering Landing page.}{Client - Bluedraft Engineering}
+Developed a landing page for a mechanical design company. Co-developed
+and launched the public website for BlueDraft Engineering (
+https://www.bluedraftengineering.com) in collaboration with another engineer,
+delivering a responsive UI, structured content architecture, and production
+deployment aligned with stakeholder requirements.
+\end{jobshort}
+
+\begin{jobshort}{Bluedraft Engineering HR}{Client - Bluedraft Engineering}
+Currently co-developing an internal HR portal for BlueDraft Engineering with
+the same collaborator, implementing secure, responsive front-end modules
+and integrating HR workflows into a unified web interface.
+\end{jobshort}
+
+\begin{jobshort}{Basic DNS Lookup tool}{Personal Project}
+Built a DNS Lookup Tool in \textbf{C++} that performs hostname-to-IP resolution using Linux socket APIs such as \texttt{getaddrinfo()} and \texttt{inet\_ntop()}.
+Implemented support for both IPv4 and IPv6 address retrieval, including protocol identification (TCP/UDP) and structured socket-level output.
+Gained hands-on experience with \textbf{POSIX networking}, \textbf{system calls}, and the internal workings of DNS resolution.
+Designed the program with modular architecture, robust error handling, and proper memory management.Strengthened understanding of networking principles relevant to \textbf{Embedded Linux} and \textbf{IoT communication systems}.
+
+\end{jobshort}
+%----------------------------------------------------------------------------------------
+%	EDUCATION
+%----------------------------------------------------------------------------------------
+\section{Education}
+\begin{tabularx}{\linewidth}{@{}l X@{}}	
+2024 - 2025 & P.G Diploma in Embedded software Engineering at \textbf{NIELIT} \hfill \normalsize (Grade: A) \\
+
+2014 - 2018 & B.E Electrical and Electronics Engg at \textbf{Sri Ramakrishna Institute of Technology} \hfill (CGPA: 7.08/10) \\ 
+\end{tabularx}
+
+\section{Skills}
+\begin{tabularx}{\linewidth}{@{}l X@{}}
+Frontend Development &  \normalsize{React.js,Next.js,Redux,Vue.js,typescript}\\
+Embedded Systems  &  \normalsize{C,C++,stm32MCU,FreeRTOS,Posix-API}\\
+IT Automation,DevOps \& Tooling  &  \normalsize{Ansible,Terraform,git,stackstorm,github}\\
+\end{tabularx}
+
+\vfill
+\center{\footnotesize Last updated: \today}
+
+\end{document}
